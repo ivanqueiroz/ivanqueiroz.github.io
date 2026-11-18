@@ -5,10 +5,10 @@
   --alg-fundo: #fff;
   --alg-borda: #cfd8dc;
   --alg-texto: #263238;
-  --alg-barra: #90a4ae;
-  --alg-comparar: #f9a825;
-  --alg-trocar: #e53935;
-  --alg-ordenado: #2e9e6b;
+  --alg-barra: #b0bec5;
+  --alg-comparar: #d4a94a;
+  --alg-trocar: #b5605a;
+  --alg-ordenado: #5b8a72;
 }
 
 body.dark-theme .algoritmo,
@@ -16,7 +16,7 @@ body.dark-theme .algoritmo-indice {
   --alg-fundo: #1c1f24;
   --alg-borda: #3b4249;
   --alg-texto: #e6eaee;
-  --alg-barra: #6b7b86;
+  --alg-barra: #5c6b75;
 }
 
 /* Índice: faixa colorida por grupo, como na lista do app. */
@@ -56,6 +56,12 @@ body.dark-theme .algoritmo-indice {
 }
 
 /* Player */
+.icone {
+  width: 1.2em;
+  height: 1.2em;
+  fill: currentColor;
+}
+
 .player {
   margin: 1rem 0 2rem;
   max-width: 34rem;
@@ -117,6 +123,10 @@ body.dark-theme .algoritmo-indice {
 }
 
 .botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   min-height: 3rem;
   min-width: 3rem;
   padding: 0 1rem;
@@ -138,9 +148,9 @@ body.dark-theme .algoritmo-indice {
   cursor: not-allowed;
 }
 
-.botao--reiniciar { background: #e65100; }
-.botao--voltar { background: #1b8a4a; }
-.botao--avancar { background: #1e66c8; flex: 1; }
+.botao--reiniciar,
+.botao--voltar { background: #546e7a; }
+.botao--avancar { background: #37474f; flex: 1; }
 .botao--tocar { background: var(--alg-cor); min-height: 2.5rem; font-size: 1rem; }
 
 .auto {
