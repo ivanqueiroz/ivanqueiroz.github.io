@@ -1,0 +1,7 @@
+{{/* CSS e JS dos algoritmos animados. Só as páginas da seção /algoritmos/ incluem este partial. */}}
+{{ $css := resources.Get "css/algoritmos.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ if .Params.algoritmo }}
+{{ $js := resources.Get "js/algoritmos/main.mjs" | js.Build (dict "minify" true "target" "es2020" "format" "esm") | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}"></script>
+{{ end }}

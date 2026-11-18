@@ -1,0 +1,3 @@
+{{/* Cor da faixa de cada grupo do índice de algoritmos. Uso: {{ partial "algoritmos/cor.html" "Ordenação" }} */}}
+{{ $cores := dict "Ordenação" "#3f51b5" }}
+{{ return (index $cores . | default "#546e7a") }}

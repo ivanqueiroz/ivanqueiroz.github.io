@@ -1,0 +1,40 @@
+{{ define "main" -}}
+{{ $cor := partial "algoritmos/cor.html" .Params.grupo }}
+<div class="post algoritmo" style="--alg-cor: {{ $cor }}">
+  <p class="alg-voltar"><a href="{{ .Parent.RelPermalink }}">&larr; Todos os algoritmos</a></p>
+  <h1 class="post-title">{{ .Title }}</h1>
+
+  {{ with .Params.algoritmo }}
+  <section class="player" data-algoritmo="{{ . }}" role="group" aria-label="Animação passo a passo" tabindex="0">
+    <div class="palco" data-palco></div>
+    <p class="legenda" data-legenda aria-live="polite"></p>
+    <p class="contador" data-contador></p>
+    <div class="controles">
+      <button type="button" class="botao botao--reiniciar" data-acao="reiniciar" aria-label="Voltar ao início">&#9198;</button>
+      <button type="button" class="botao botao--voltar" data-acao="voltar" aria-label="Passo anterior">&#9664;</button>
+      <button type="button" class="botao botao--avancar" data-acao="avancar">Passo &#9654;</button>
+    </div>
+    <div class="auto">
+      <button type="button" class="botao botao--tocar" data-acao="tocar" aria-pressed="false">Reproduzir</button>
+      <label class="auto__velocidade">Velocidade
+        <select data-velocidade>
+          <option value="1600">Lenta</option>
+          <option value="1000" selected>Normal</option>
+          <option value="500">Rápida</option>
+        </select>
+      </label>
+    </div>
+    <p class="dica">Teclado: &larr; e &rarr; mudam de passo, Home reinicia e a barra de espaço reproduz ou pausa.</p>
+    <noscript><p class="dica">Esta animação precisa de JavaScript.</p></noscript>
+  </section>
+  {{ end }}
+
+  {{ .Content }}
+</div>
+{{ partial "algoritmos/assets.html" . }}
+{{- end }}
+{{ define "sidebar" }}
+  {{ if and (not .Params.hideToc) (not .Site.Params.hideToc) }}
+    {{ partial "table_of_contents.html" . }}
+  {{ end }}
+{{ end }}
