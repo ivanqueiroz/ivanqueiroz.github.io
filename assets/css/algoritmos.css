@@ -9,6 +9,9 @@
   --alg-comparar: #d4a94a;
   --alg-trocar: #b5605a;
   --alg-ordenado: #5b8a72;
+  --alg-minimo: #6d8aa6;
+  --alg-prefixo: #a9c4b6;
+  --alg-pivo: #8e7ab5;
 }
 
 body.dark-theme .algoritmo,
@@ -95,6 +98,9 @@ body.dark-theme .algoritmo-indice {
 
 .barra--comparar { fill: var(--alg-comparar); stroke: var(--alg-texto); }
 .barra--trocar { fill: var(--alg-trocar); stroke: var(--alg-texto); }
+.barra--minimo { fill: var(--alg-minimo); stroke: var(--alg-texto); }
+.barra--pivo { fill: var(--alg-pivo); stroke: var(--alg-texto); }
+.barra--prefixo { fill: var(--alg-prefixo); }
 .barra--ordenado { fill: var(--alg-ordenado); }
 
 .barra__valor,
@@ -103,6 +109,12 @@ body.dark-theme .algoritmo-indice {
   font-size: 18px;
   font-weight: 600;
   transition: y 0.3s ease;
+}
+
+.chaves {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.8;
 }
 
 .legenda {

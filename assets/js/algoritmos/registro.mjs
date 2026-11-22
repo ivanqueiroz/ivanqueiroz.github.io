@@ -1,9 +1,23 @@
 // Registro dos algoritmos disponíveis. A chave é o `algoritmo` do front matter da página.
+// `chaves` lista os tipos de destaque (ver TIPOS em palco.mjs) que a animação usa.
 import { bubbleSort } from "./ordenacao/bubble-sort.mjs";
+import { selectionSort } from "./ordenacao/selection-sort.mjs";
+import { insertionSort } from "./ordenacao/insertion-sort.mjs";
 
 export const algoritmos = {
   "bubble-sort": {
     gerarPassos: bubbleSort,
     entrada: [5, 3, 8, 1, 9, 2],
+    chaves: ["comparar", "trocar", "ordenado"],
+  },
+  "selection-sort": {
+    gerarPassos: selectionSort,
+    entrada: [5, 3, 8, 1, 9, 2],
+    chaves: ["comparar", "minimo", "trocar", "ordenado"],
+  },
+  "insertion-sort": {
+    gerarPassos: insertionSort,
+    entrada: [5, 3, 8, 1, 9, 2],
+    chaves: ["comparar", "trocar", "prefixo", "ordenado"],
   },
 };

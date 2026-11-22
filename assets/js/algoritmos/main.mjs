@@ -1,7 +1,7 @@
 // Liga o reprodutor, o palco e os controles de cada `[data-algoritmo]` da página.
 import { algoritmos } from "./registro.mjs";
 import { criarReprodutor } from "./reprodutor.mjs";
-import { criarPalco } from "./palco.mjs";
+import { criarPalco, TIPOS } from "./palco.mjs";
 
 function iniciar(raiz) {
   const definicao = algoritmos[raiz.dataset.algoritmo];
@@ -14,6 +14,10 @@ function iniciar(raiz) {
     definicao.entrada.length,
     Math.max(...definicao.entrada),
   );
+
+  raiz.querySelector("[data-chaves]").textContent = definicao.chaves
+    .map((tipo) => `${TIPOS[tipo].simbolo} ${TIPOS[tipo].rotulo}`)
+    .join("  ·  ");
 
   const legenda = raiz.querySelector("[data-legenda]");
   const contador = raiz.querySelector("[data-contador]");
