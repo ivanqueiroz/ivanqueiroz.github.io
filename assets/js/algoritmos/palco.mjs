@@ -8,7 +8,15 @@ const ALTURA_MAX = 180;
 const BASE = 200;
 const ALTURA_TOTAL = 250;
 
-const SIMBOLOS = { comparar: "?", trocar: "⇄", ordenado: "✓" };
+// Tipos de destaque, do mais ao menos prioritário quando um índice tem mais de um.
+export const TIPOS = {
+  trocar: { simbolo: "⇄", rotulo: "acabou de trocar" },
+  comparar: { simbolo: "?", rotulo: "sendo comparado" },
+  minimo: { simbolo: "mín", rotulo: "menor valor encontrado" },
+  pivo: { simbolo: "P", rotulo: "pivô" },
+  prefixo: { simbolo: "•", rotulo: "parte já ordenada" },
+  ordenado: { simbolo: "✓", rotulo: "na posição final" },
+};
 
 function criar(nome, atributos = {}) {
   const el = document.createElementNS(NS, nome);
@@ -47,20 +55,14 @@ export function criarPalco(container, quantidade, maximo) {
 
       itens.forEach((item, i) => {
         const altura = Math.max((array[i] / maximo) * ALTURA_MAX, 8);
-        const tipo = destaques.trocar.includes(i)
-          ? "trocar"
-          : destaques.comparar.includes(i)
-            ? "comparar"
-            : destaques.ordenado.includes(i)
-              ? "ordenado"
-              : null;
+        const tipo = Object.keys(TIPOS).find((nome) => destaques[nome]?.includes(i)) ?? null;
 
         item.barra.setAttribute("y", BASE - altura);
         item.barra.setAttribute("height", altura);
         item.barra.setAttribute("class", tipo ? `barra barra--${tipo}` : "barra");
         item.valor.setAttribute("y", BASE - altura - 6);
         item.valor.textContent = array[i];
-        item.marca.textContent = tipo ? SIMBOLOS[tipo] : "";
+        item.marca.textContent = tipo ? TIPOS[tipo].simbolo : "";
       });
     },
   };
