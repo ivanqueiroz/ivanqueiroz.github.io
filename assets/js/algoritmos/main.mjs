@@ -13,6 +13,7 @@ function iniciar(raiz) {
     raiz.querySelector("[data-palco]"),
     definicao.entrada.length,
     Math.max(...definicao.entrada),
+    { auxiliar: Boolean(definicao.auxiliar) },
   );
 
   raiz.querySelector("[data-chaves]").textContent = definicao.chaves

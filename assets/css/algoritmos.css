@@ -12,6 +12,9 @@
   --alg-minimo: #6d8aa6;
   --alg-prefixo: #a9c4b6;
   --alg-pivo: #8e7ab5;
+  --alg-menores: #7aa6a0;
+  --alg-esquerda: #6d8aa6;
+  --alg-direita: #a88e6d;
 }
 
 body.dark-theme .algoritmo,
@@ -101,6 +104,24 @@ body.dark-theme .algoritmo-indice {
 .barra--minimo { fill: var(--alg-minimo); stroke: var(--alg-texto); }
 .barra--pivo { fill: var(--alg-pivo); stroke: var(--alg-texto); }
 .barra--prefixo { fill: var(--alg-prefixo); }
+.barra--menores { fill: var(--alg-menores); }
+.barra--esquerda { fill: var(--alg-esquerda); }
+.barra--direita { fill: var(--alg-direita); }
+.barra--achado { fill: var(--alg-ordenado); stroke: var(--alg-texto); }
+.barra--inativo { opacity: 0.35; }
+.barra--auxiliar { fill: var(--alg-prefixo); }
+
+.vaga {
+  fill: none;
+  stroke: var(--alg-borda);
+  stroke-dasharray: 4 3;
+}
+
+.palco__rotulo {
+  fill: var(--alg-texto);
+  font-size: 12px;
+  opacity: 0.7;
+}
 .barra--ordenado { fill: var(--alg-ordenado); }
 
 .barra__valor,
