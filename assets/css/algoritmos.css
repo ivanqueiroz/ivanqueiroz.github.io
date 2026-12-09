@@ -211,3 +211,76 @@ body.dark-theme .algoritmo-indice {
     transition: none;
   }
 }
+
+/* Grafos */
+.palco__svg--grafo {
+  max-height: 20rem;
+}
+
+.aresta {
+  stroke: var(--alg-barra);
+  stroke-width: 3;
+  transition: stroke 0.2s ease;
+}
+
+.aresta--arvore { stroke: var(--alg-ordenado); stroke-width: 5; }
+.aresta--examinando { stroke: var(--alg-comparar); stroke-width: 6; }
+
+.aresta__peso {
+  fill: var(--alg-texto);
+  font-size: 15px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--alg-fundo);
+  stroke-width: 5px;
+}
+
+.no__circulo {
+  fill: var(--alg-fundo);
+  stroke: var(--alg-barra);
+  stroke-width: 3;
+  transition: fill 0.2s ease;
+}
+
+.no__circulo--atual { fill: #d4a94a; stroke: var(--alg-texto); }
+.no__circulo--descoberto { fill: #a9c4de; stroke: var(--alg-texto); }
+.no__circulo--visitado { fill: #8fbfa5; stroke: var(--alg-texto); }
+
+.no__id {
+  fill: var(--alg-texto);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.no__circulo--atual + .no__id,
+.no__circulo--descoberto + .no__id,
+.no__circulo--visitado + .no__id {
+  fill: #1c2329;
+}
+
+.no__rotulo,
+.no__marca {
+  fill: var(--alg-texto);
+  font-size: 15px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--alg-fundo);
+  stroke-width: 4px;
+}
+
+.estrutura {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.estrutura:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aresta,
+  .no__circulo {
+    transition: none;
+  }
+}
