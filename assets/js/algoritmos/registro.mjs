@@ -4,6 +4,7 @@ import { bubbleSort } from "./ordenacao/bubble-sort.mjs";
 import { selectionSort } from "./ordenacao/selection-sort.mjs";
 import { insertionSort } from "./ordenacao/insertion-sort.mjs";
 import { quickSort } from "./ordenacao/quick-sort.mjs";
+import { mergeSort } from "./ordenacao/merge-sort.mjs";
 
 export const algoritmos = {
   "bubble-sort": {
@@ -25,5 +26,11 @@ export const algoritmos = {
     gerarPassos: quickSort,
     entrada: [5, 3, 8, 1, 9, 2],
     chaves: ["comparar", "pivo", "menores", "trocar", "ordenado"],
+  },
+  "merge-sort": {
+    gerarPassos: mergeSort,
+    entrada: [5, 3, 8, 1, 9, 2],
+    chaves: ["esquerda", "direita", "comparar", "prefixo", "ordenado"],
+    auxiliar: true,
   },
 };
