@@ -3,7 +3,12 @@
   <h1 class="post-title">{{ .Title }}</h1>
   {{ .Content }}
 
-  {{ range (.Pages.ByWeight).GroupByParam "grupo" }}
+  {{/* Ordem fixa dos grupos; um grupo novo precisa entrar aqui e em partials/algoritmos/cor.html. */}}
+  {{ $ordem := slice "Ordenação" "Busca em lista" "Busca em grafos" }}
+  {{ $grupos := (.Pages.ByWeight).GroupByParam "grupo" }}
+  {{ range $nome := $ordem }}
+    {{ range $grupos }}
+      {{ if eq .Key $nome }}
   <section class="alg-grupo" style="--alg-cor: {{ partial "algoritmos/cor.html" .Key }}">
     <h2 class="alg-grupo__titulo">{{ .Key }}</h2>
     <ul class="alg-grupo__lista">
@@ -12,6 +17,8 @@
       {{ end }}
     </ul>
   </section>
+      {{ end }}
+    {{ end }}
   {{ end }}
 </div>
 {{ partial "algoritmos/assets.html" . }}

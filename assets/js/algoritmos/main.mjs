@@ -17,7 +17,7 @@ function iniciar(raiz) {
   );
 
   raiz.querySelector("[data-chaves]").textContent = definicao.chaves
-    .map((tipo) => `${TIPOS[tipo].simbolo} ${TIPOS[tipo].rotulo}`)
+    .map((tipo) => [TIPOS[tipo].simbolo, TIPOS[tipo].rotulo].filter(Boolean).join(" "))
     .join("  ·  ");
 
   const legenda = raiz.querySelector("[data-legenda]");
