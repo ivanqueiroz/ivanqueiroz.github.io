@@ -6,7 +6,7 @@ tags: [ "algoritmos" ]  # minúsculas, lista inline
 categories: [ "algoritmos" ]
 grupo: "Ordenação"  # agrupa a página no índice de /algoritmos/
 algoritmo: "merge-sort"  # id registrado em assets/js/algoritmos/registro.mjs
-weight: 50  # ordem dentro do grupo
+weight: 40  # ordem dentro do grupo
 draft: true  # só o Ivan remove; o agente nunca publica
 ---
 

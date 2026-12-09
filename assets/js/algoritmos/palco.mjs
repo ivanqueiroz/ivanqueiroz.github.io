@@ -24,7 +24,7 @@ export const TIPOS = {
   direita: { simbolo: "dir", rotulo: "metade direita" },
   prefixo: { simbolo: "•", rotulo: "parte já ordenada" },
   ordenado: { simbolo: "✓", rotulo: "na posição final" },
-  inativo: { simbolo: "", rotulo: "fora do trecho atual" },
+  inativo: { simbolo: "", rotulo: "esmaecido: fora do trecho atual" },
 };
 
 function criar(nome, atributos = {}) {
