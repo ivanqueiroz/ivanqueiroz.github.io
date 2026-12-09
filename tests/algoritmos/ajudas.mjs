@@ -15,7 +15,8 @@ export const casos = {
 };
 
 // Invariantes do formato de passos: ver bubble-sort.mjs.
-export function testarOrdenacao(nome, gerarPassos) {
+// `trocasUnicas: false` para algoritmos cujos passos reescrevem um trecho (Merge Sort).
+export function testarOrdenacao(nome, gerarPassos, { trocasUnicas = true } = {}) {
   for (const [descricao, entrada] of Object.entries(casos)) {
     test(`${nome}: ${descricao}`, () => {
       const copia = [...entrada];
@@ -39,7 +40,7 @@ export function testarOrdenacao(nome, gerarPassos) {
           .flat()
           .forEach((indice) => assert.ok(indice >= 0 && indice < entrada.length, "índice válido"));
 
-        if (i > 0) {
+        if (i > 0 && trocasUnicas) {
           const anterior = passos[i - 1].array;
           const mudou = diferencas(anterior, passo.array);
           assert.ok(mudou === 0 || mudou === 2, "cada passo muda no máximo uma troca");
