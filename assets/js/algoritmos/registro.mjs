@@ -1,5 +1,6 @@
 // Registro dos algoritmos disponíveis. A chave é o `algoritmo` do front matter da página.
-// `chaves` lista os tipos de destaque (ver TIPOS em palco.mjs) que a animação usa.
+// `chaves` lista os tipos de destaque (TIPOS em palco.mjs, ou TIPOS_GRAFO em palco-grafo.mjs) que a animação usa.
+// Algoritmos de vetor têm `entrada`; algoritmos de grafo têm `grafo`.
 import { bubbleSort } from "./ordenacao/bubble-sort.mjs";
 import { selectionSort } from "./ordenacao/selection-sort.mjs";
 import { insertionSort } from "./ordenacao/insertion-sort.mjs";
@@ -7,6 +8,10 @@ import { quickSort } from "./ordenacao/quick-sort.mjs";
 import { mergeSort } from "./ordenacao/merge-sort.mjs";
 import { linearSearch } from "./busca/linear-search.mjs";
 import { binarySearch } from "./busca/binary-search.mjs";
+import { bfs } from "./grafos/bfs.mjs";
+import { dfs } from "./grafos/dfs.mjs";
+import { dijkstra } from "./grafos/dijkstra.mjs";
+import { GRAFO_PONDERADO, GRAFO_SIMPLES } from "./grafos/dados.mjs";
 
 export const algoritmos = {
   "bubble-sort": {
@@ -44,5 +49,20 @@ export const algoritmos = {
     gerarPassos: (entrada) => binarySearch(entrada, 11),
     entrada: [1, 3, 5, 7, 9, 11, 13],
     chaves: ["comparar", "achado", "inativo"],
+  },
+  "breadth-first-search": {
+    gerarPassos: (grafo) => bfs(grafo, "A"),
+    grafo: GRAFO_SIMPLES,
+    chaves: ["atual", "descoberto", "visitado"],
+  },
+  "depth-first-search": {
+    gerarPassos: (grafo) => dfs(grafo, "A"),
+    grafo: GRAFO_SIMPLES,
+    chaves: ["atual", "descoberto", "visitado"],
+  },
+  dijkstra: {
+    gerarPassos: (grafo) => dijkstra(grafo, "A"),
+    grafo: GRAFO_PONDERADO,
+    chaves: ["atual", "descoberto", "visitado"],
   },
 };
