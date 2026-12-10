@@ -24,7 +24,7 @@ Pesquisa de apoio aos `TODO(ivan)` de `content/algoritmos/`. Todas as fontes for
 - Compara vizinhos e troca; o maior "sobe" a cada passagem; depois de k passagens, os k últimos estão no lugar.
 - Versão básica: Θ(n²) em todos os casos, estável, in-place, O(1) de espaço (UMD). Só a variante com parada antecipada chega a O(n) no melhor caso (UMD, Wikipedia, Programiz).
 - Astrachan: quase toda descrição menciona a parada antecipada; cita Knuth sobre o algoritmo ter pouco a recomendar além do nome.
-- **Conferir:** se a animação para antecipado.
+- **Conferido no código:** a animação tem parada antecipada (se uma passada não troca nada, termina), então o melhor caso O(n) vale para ela, mas a página deve dizer que é a variante com parada antecipada.
 
 ### *Selection Sort*
 
@@ -49,7 +49,7 @@ Pesquisa de apoio aos `TODO(ivan)` de `content/algoritmos/`. Todas as fontes for
 - Escolhe um pivô, particiona em menores e maiores, e ordena os dois lados.
 - Médio O(n log n), pior O(n²); pivô no primeiro elemento degrada em entrada ordenada (CMU); a mediana de três evita esse caso, mas não o pior caso teórico.
 - Não estável (Wikipedia, Programiz).
-- **Conferir:** o esquema de partição do `quick-sort.mjs`. Nenhuma fonte acadêmica lida descreve o esquema in-place com ponteiros: a CMU usa três listas e a Stanford copia as partes.
+- **Conferido no código:** `quick-sort.mjs` usa partição de Lomuto, pivô no último elemento do trecho, comparação estrita (`<`): iguais ao pivô ficam à direita. Nenhuma fonte acadêmica lida descreve esse esquema in-place: a CMU usa três listas e a Stanford copia as partes. A descrição na página será nossa; a Wikipedia em inglês cobre Lomuto.
 
 ### *Linear Search*
 
@@ -72,7 +72,8 @@ Pesquisa de apoio aos `TODO(ivan)` de `content/algoritmos/`. Todas as fontes for
 
 - Vai fundo, retrocede; recursão ou pilha.
 - Tempo O(V + E) (MIT, cp-algorithms, Sedgewick/Wayne, Programiz).
-- **Conferir:** a pilha explícita visita os vizinhos na ordem inversa da recursiva (Sedgewick/Wayne e Wikipedia). A legenda tem que casar com o `depth-first-search.mjs`.
+- Pilha explícita visita os vizinhos na ordem inversa da recursiva (Sedgewick/Wayne e Wikipedia).
+- **Conferido no código:** `dfs.mjs` é recursivo e a "pilha" mostrada é a pilha de chamadas, na ordem de adjacência do grafo; a legenda já casa com a versão recursiva, que é a do MIT e do cp-algorithms.
 
 ### *Dijkstra*
 
