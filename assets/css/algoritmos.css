@@ -1,0 +1,286 @@
+/* Algoritmos animados. Carregado só nas páginas de /algoritmos/ (partial algoritmos/assets.html). */
+
+.algoritmo,
+.algoritmo-indice {
+  --alg-fundo: #fff;
+  --alg-borda: #cfd8dc;
+  --alg-texto: #263238;
+  --alg-barra: #b0bec5;
+  --alg-comparar: #d4a94a;
+  --alg-trocar: #b5605a;
+  --alg-ordenado: #5b8a72;
+  --alg-minimo: #6d8aa6;
+  --alg-prefixo: #a9c4b6;
+  --alg-pivo: #8e7ab5;
+  --alg-menores: #7aa6a0;
+  --alg-esquerda: #6d8aa6;
+  --alg-direita: #a88e6d;
+}
+
+body.dark-theme .algoritmo,
+body.dark-theme .algoritmo-indice {
+  --alg-fundo: #1c1f24;
+  --alg-borda: #3b4249;
+  --alg-texto: #e6eaee;
+  --alg-barra: #5c6b75;
+}
+
+/* Índice: faixa colorida por grupo, como na lista do app. */
+.alg-grupo {
+  margin: 1.5rem 0;
+  border: 1px solid var(--alg-borda);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.alg-grupo__titulo {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: var(--alg-cor);
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.alg-grupo__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.alg-grupo__lista li + li {
+  border-top: 1px solid var(--alg-borda);
+}
+
+.alg-grupo__lista a {
+  display: block;
+  padding: 0.85rem 1rem;
+}
+
+.alg-voltar {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* Player */
+.icone {
+  width: 1.2em;
+  height: 1.2em;
+  fill: currentColor;
+}
+
+.player {
+  margin: 1rem 0 2rem;
+  max-width: 34rem;
+  color: var(--alg-texto);
+}
+
+.player:focus-visible {
+  outline: 3px solid var(--alg-cor);
+  outline-offset: 4px;
+}
+
+.palco {
+  background: var(--alg-fundo);
+  border: 1px solid var(--alg-borda);
+  border-radius: 6px;
+  padding: 0.5rem;
+}
+
+.palco__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.barra {
+  fill: var(--alg-barra);
+  stroke: transparent;
+  stroke-width: 3;
+  transition: y 0.3s ease, height 0.3s ease, fill 0.2s ease;
+}
+
+.barra--comparar { fill: var(--alg-comparar); stroke: var(--alg-texto); }
+.barra--trocar { fill: var(--alg-trocar); stroke: var(--alg-texto); }
+.barra--minimo { fill: var(--alg-minimo); stroke: var(--alg-texto); }
+.barra--pivo { fill: var(--alg-pivo); stroke: var(--alg-texto); }
+.barra--prefixo { fill: var(--alg-prefixo); }
+.barra--menores { fill: var(--alg-menores); }
+.barra--esquerda { fill: var(--alg-esquerda); }
+.barra--direita { fill: var(--alg-direita); }
+.barra--achado { fill: var(--alg-ordenado); stroke: var(--alg-texto); }
+.barra--inativo { opacity: 0.35; }
+.barra--auxiliar { fill: var(--alg-prefixo); }
+
+.vaga {
+  fill: none;
+  stroke: var(--alg-borda);
+  stroke-dasharray: 4 3;
+}
+
+.palco__rotulo {
+  fill: var(--alg-texto);
+  font-size: 12px;
+  opacity: 0.7;
+}
+.barra--ordenado { fill: var(--alg-ordenado); }
+
+.barra__valor,
+.barra__marca {
+  fill: var(--alg-texto);
+  font-size: 18px;
+  font-weight: 600;
+  transition: y 0.3s ease;
+}
+
+.chaves {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.legenda {
+  min-height: 4.5em; /* evita que o layout pule entre passos de legendas de tamanhos diferentes */
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.contador {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.controles {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 3rem;
+  min-width: 3rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--alg-texto);
+  outline-offset: 2px;
+}
+
+.botao:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.botao--reiniciar,
+.botao--voltar { background: #546e7a; }
+.botao--avancar { background: #37474f; flex: 1; }
+.botao--tocar { background: var(--alg-cor); min-height: 2.5rem; font-size: 1rem; }
+
+.auto {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.auto__velocidade select {
+  margin-left: 0.4rem;
+  padding: 0.35rem;
+}
+
+.dica {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra,
+  .barra__valor,
+  .barra__marca {
+    transition: none;
+  }
+}
+
+/* Grafos */
+.palco__svg--grafo {
+  max-height: 20rem;
+}
+
+.aresta {
+  stroke: var(--alg-barra);
+  stroke-width: 3;
+  transition: stroke 0.2s ease;
+}
+
+.aresta--arvore { stroke: var(--alg-ordenado); stroke-width: 5; }
+.aresta--examinando { stroke: var(--alg-comparar); stroke-width: 6; }
+
+.aresta__peso {
+  fill: var(--alg-texto);
+  font-size: 15px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--alg-fundo);
+  stroke-width: 5px;
+}
+
+.no__circulo {
+  fill: var(--alg-fundo);
+  stroke: var(--alg-barra);
+  stroke-width: 3;
+  transition: fill 0.2s ease;
+}
+
+.no__circulo--atual { fill: #d4a94a; stroke: var(--alg-texto); }
+.no__circulo--descoberto { fill: #a9c4de; stroke: var(--alg-texto); }
+.no__circulo--visitado { fill: #8fbfa5; stroke: var(--alg-texto); }
+
+.no__id {
+  fill: var(--alg-texto);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.no__circulo--atual + .no__id,
+.no__circulo--descoberto + .no__id,
+.no__circulo--visitado + .no__id {
+  fill: #1c2329;
+}
+
+.no__rotulo,
+.no__marca {
+  fill: var(--alg-texto);
+  font-size: 15px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--alg-fundo);
+  stroke-width: 4px;
+}
+
+.estrutura {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.estrutura:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aresta,
+  .no__circulo {
+    transition: none;
+  }
+}

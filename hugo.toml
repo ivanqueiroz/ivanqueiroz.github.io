@@ -29,6 +29,7 @@ pluralizelisttitles = false
         {Name = "Sobre", URL = "/about/", HasChildren = false},
         {Name = "Curriculo", URL = "/curriculo.html", External = true, HasChildren = false},
         {Name = "Posts", URL = "/posts/", Pre = "Recentes", HasChildren = true, Limit = 5},
+        {Name = "Algoritmos", URL = "/algoritmos/", ByURL = true, HasChildren = false},
         {Name = "Tags", URL = "/tags/", HasChildren = false},
     ]
 
