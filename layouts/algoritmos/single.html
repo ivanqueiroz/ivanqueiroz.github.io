@@ -39,6 +39,9 @@
   {{ end }}
 
   {{ .Content }}
+  {{ if and .Site.Params.giscus .Site.Params.giscus.category_id }}
+    {{ partial "post/comments.html" . }}
+  {{ end }}
 </div>
 {{ partial "algoritmos/assets.html" . }}
 {{- end }}
